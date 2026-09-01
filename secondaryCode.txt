@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parul Prashar — Media Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0e0e;
+    --ink-mid: #3a3a3a;
+    --ink-light: #7a7a7a;
+    --paper: #f7f4ef;
+    --paper-dark: #ede9e1;
+    --gold: #b8922a;
+    --gold-light: #e8d5a3;
+    --gold-pale: #faf5e8;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-left {
+    background: var(--ink);
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-left::after {
+    content: '';
+    position: absolute;
+    top: 0; right: -60px;
+    width: 120px; height: 100%;
+    background: var(--ink);
+    clip-path: polygon(0 0, 50% 0, 100% 100%, 0 100%);
+    z-index: 2;
+  }
+
+  .logo-mark {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .header-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.05;
+    position: relative;
+    z-index: 3;
+  }
+
+  .header-name em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .header-tagline {
+    font-size: 12px;
+    color: var(--gold-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 3;
+  }
+
+  .header-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .header-links a {
+    color: var(--gold-light);
+    font-size: 12px;
+    font-family: var(--mono);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .header-links a:hover { color: #fff; }
+
+  .header-right {
+    background: var(--gold-pale);
+    padding: 5rem 4rem 5rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .header-right::before {
+    content: '"';
+    font-family: var(--serif);
+    font-size: 20rem;
+    color: var(--gold-light);
+    position: absolute;
+    top: -2rem;
+    left: 3rem;
+    line-height: 1;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .header-bio {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--ink);
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+  }
+
+  .header-bio strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .age-badge {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 0; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold-light);
+    max-width: 60px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* STATS */
+  .stats-section {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-item {
+    padding: 3rem 2rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  .stat-sub {
+    font-size: 11px;
+    color: var(--gold-light);
+    margin-top: 0.25rem;
+    font-family: var(--mono);
+  }
+
+  /* PLATFORMS */
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--paper-dark);
+  }
+
+  .platform-card {
+    background: var(--paper);
+    padding: 2.5rem;
+  }
+
+  .platform-name {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .platform-title {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .platform-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--paper-dark);
+  }
+
+  .platform-stat-num {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--gold);
+    display: block;
+  }
+
+  .platform-stat-label {
+    font-size: 10px;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* CREDENTIALS */
+  .credentials-list { list-style: none; }
+
+  .credential-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--paper-dark);
+  }
+
+  .credential-item:last-child { border-bottom: none; }
+
+  .credential-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .credential-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .credential-desc {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+
+  .credential-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--gold);
+    padding: 3px 8px;
+    border-radius: 1px;
+    white-space: nowrap;
+    align-self: start;
+    margin-top: 4px;
+  }
+
+  /* AUDIENCE */
+  .audience-section { background: var(--gold-pale); }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .audience-card {
+    background: #fff;
+    border: 1px solid var(--gold-light);
+    padding: 2rem;
+  }
+
+  .audience-card-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .audience-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+
+  .audience-bar-label { min-width: 80px; color: var(--ink-mid); }
+
+  .bar-track {
+    flex: 1;
+    height: 4px;
+    background: var(--gold-light);
+    border-radius: 2px;
+  }
+
+  .bar-fill {
+    height: 4px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .audience-bar-pct {
+    min-width: 28px;
+    text-align: right;
+    color: var(--ink-light);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  /* COLLAB */
+  .collab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .collab-card {
+    border: 1px solid var(--paper-dark);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .collab-card:hover { border-color: var(--gold); }
+
+  .collab-card-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    color: var(--gold-light);
+    line-height: 1;
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-weight: 600;
+  }
+
+  .collab-card-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .collab-card-desc {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+
+  /* TESTIMONIAL / SOCIAL PROOF */
+  .proof-section { background: var(--ink); color: #fff; }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .proof-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 2rem;
+  }
+
+  .proof-quote {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 1.5rem;
+  }
+
+  .proof-source {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--gold);
+    padding: 6rem 0;
+    text-align: center;
+  }
+
+  .cta-section .section-label { justify-content: center; color: var(--ink); }
+  .cta-section .section-label::after { background: var(--ink); opacity: 0.3; }
+
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .cta-sub {
+    font-size: 14px;
+    color: rgba(14,14,14,0.65);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .cta-btn-primary {
+    background: var(--ink);
+    color: var(--gold);
+  }
+
+  .cta-btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+
+  .cta-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* DIVIDER */
+  .gold-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 2rem 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.25s; opacity: 0; }
+  .delay-3 { animation-delay: 0.4s; opacity: 0; }
+  .delay-4 { animation-delay: 0.55s; opacity: 0; }
+
+  @media (max-width: 768px) {
+    .header { grid-template-columns: 1fr; min-height: auto; }
+    .header-left::after { display: none; }
+    .header-right { padding: 3rem 2rem; }
+    .header-left { padding: 3rem 2rem; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .platforms-grid, .collab-grid, .proof-grid, .audience-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 1.5rem; }
+    .credential-item { grid-template-columns: auto 1fr; }
+    .credential-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo-mark fade-up">Media Kit · 2025–26</div>
+    <div>
+      <p class="age-badge fade-up delay-1">19 Years Old · Amritsar, India</p>
+      <h1 class="header-name fade-up delay-2">Parul<br><em>Prashar</em></h1>
+      <p class="header-tagline fade-up delay-3">Speaker · Creator · Policy Fellow · Engineer</p>
+    </div>
+    <div class="header-links fade-up delay-4">
+      <a href="mailto:parulprashar018@gmail.com">parulprashar018@gmail.com</a>
+      <a href="https://linkedin.com/in/parul-prashar">linkedin.com/in/parul-prashar</a>
+      <a href="https://youtube.com/@CollegeGuide018">youtube.com/@CollegeGuide018</a>
+      <a href="https://instagram.com/_parulprashar">@_parulprashar</a>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="age-badge" style="background: var(--gold); color: var(--ink);">The one they remember</div>
+    <p class="header-bio fade-up delay-2">
+      At 19, Parul Prashar has spoken at <strong>Harvard's HPAIR</strong> in Tokyo, been selected among the top <strong>0.1%</strong> for India's national youth leadership dialogue, and helped <strong>20,000+ students</strong> find their first step into tech — all while building one of India's most credible student personal brands.
+      <br><br>
+      She doesn't just open doors. She shows others how to walk through them.
+    </p>
+    <div class="gold-rule"></div>
+    <p style="font-size: 12px; color: var(--ink-light); font-family: var(--mono); letter-spacing: 0.05em;">Available for: Speaking · Sponsorships · Collaborations</p>
+  </div>
+</header>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold-light);">By the numbers</div>
+  </div>
+  <div class="stats-grid" style="max-width:1100px; margin: 1.5rem auto 0; padding: 0 4rem;">
+    <div class="stat-item">
+      <span class="stat-number">188K+</span>
+      <span class="stat-label">LinkedIn Impressions</span>
+      <span class="stat-sub">12 months · 28,997 reached</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">26K+</span>
+      <span class="stat-label">YouTube Views</span>
+      <span class="stat-sub">Last 28 days · +70% growth</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">20K+</span>
+      <span class="stat-label">Students Impacted</span>
+      <span class="stat-sub">via GSSoC mentorship</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">1 of 7</span>
+      <span class="stat-label">Global Speakers</span>
+      <span class="stat-sub">HPAIRx 2025 · Best Speaker</span>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section>
+  <div class="container">
+    <div class="section-label">Platforms</div>
+    <h2 class="section-title">Where you'll find her</h2>
+  </div>
+  <div class="platforms-grid" style="max-width:1100px; margin: 0 auto;">
+    <div class="platform-card">
+      <p class="platform-name">LinkedIn</p>
+      <h3 class="platform-title">Daily long-form storytelling</h3>
+      <p style="font-size:13px; color: var(--ink-mid);">Posts daily on personal brand building, youth leadership, mindset, and behind-the-scenes of global opportunities. Audience includes entry-level students, senior professionals, founders, and CXOs.</p>
+      <div class="platform-stats">
+        <div>
+          <span class="platform-stat-num">188K</span>
+          <span class="platform-stat-label">Impressions / year</span>
+        </div>
+        <div>
+          <span class="platform-stat-num">~3.2%</span>
+          <span class="platform-stat-label">Engagement rate</span>
+        </div>
+        <div>
+          <span class="platform-stat-num">29K</span>
+          <span class="platform-stat-label">Unique reach</span>
+        </div>
+      </div>
+    </div>
+    <div class="platform-card">
+      <p class="platform-name">YouTube · @CollegeGuide018</p>
+      <h3 class="platform-title">Peer-mentor tutorials & guides</h3>
+      <p style="font-size:13px; color: var(--ink-mid);">Deep-dive tutorials on open source (GSSoC), prestigious programs (Harvard HPAIR, Aspire), and leadership. Known for making elite opportunities accessible to average Indian students.</p>
+      <div class="platform-stats">
+        <div>
+          <span class="platform-stat-num">26K+</span>
+          <span class="platform-stat-label">Views (28 days)</span>
+        </div>
+        <div>
+          <span class="platform-stat-num">+304%</span>
+          <span class="platform-stat-label">Sub growth</span>
+        </div>
+        <div>
+          <span class="platform-stat-num">734 hrs</span>
+          <span class="platform-stat-label">Watch time</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section style="background: var(--paper-dark);">
+  <div class="container">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">What makes her<br><em style="font-family: var(--serif);">irreplaceable</em></h2>
+    <ul class="credentials-list">
+      <li class="credential-item">
+        <div class="credential-icon">✦</div>
+        <div>
+          <p class="credential-title">HPAIRx 2025 — Best Speaker, Harvard Conference Tokyo</p>
+          <p class="credential-desc">Selected as 1 of only 7 global speakers at Harvard's premier Asia-Pacific conference. Awarded Best Speaker in HPAIR's inaugural policy simulation. Represented India on a global stage at age 18.</p>
+        </div>
+        <span class="credential-tag">Global</span>
+      </li>
+      <li class="credential-item">
+        <div class="credential-icon">◈</div>
+        <div>
+          <p class="credential-title">VBYLD 2025 — Top 0.1% National Selection</p>
+          <p class="credential-desc">Selected from across India for the Viksit Bharat Young Leaders Dialogue. Met PM Narendra Modi, Anand Mahindra, Aman Gupta (boAt), Ritesh Agarwal (OYO), and S. Somanath (ISRO). Contributed to national tech policy white paper submitted to Ministry of Youth Affairs.</p>
+        </div>
+        <span class="credential-tag">National</span>
+      </li>
+      <li class="credential-item">
+        <div class="credential-icon">◉</div>
+        <div>
+          <p class="credential-title">Event Anchor — Ministry of Youth Affairs & Sports, GOI</p>
+          <p class="credential-desc">Active anchor with the Government of India. Anchored VBYLD 2026 (3-day national event) and Yuva Connect Programme. Managed rooms of 100+ participants including national icons.</p>
+        </div>
+        <span class="credential-tag">Government</span>
+      </li>
+      <li class="credential-item">
+        <div class="credential-icon">◎</div>
+        <div>
+          <p class="credential-title">GSSoC Open Source Mentor — 20,000+ Students Impacted</p>
+          <p class="credential-desc">Mentored students across India on open source contribution, Git/GitHub mastery, and GSSoC applications. Generated 50,000+ YouTube views. Received 600+ comments of gratitude and questions.</p>
+        </div>
+        <span class="credential-tag">Community</span>
+      </li>
+      <li class="credential-item">
+        <div class="credential-icon">◇</div>
+        <div>
+          <p class="credential-title">Published Policy Writer — National Magazine (BJYM)</p>
+          <p class="credential-desc">Written 4 articles for a national monthly magazine on defence, philosophy, education, and law & order. Demonstrates range beyond tech — a voice on national discourse.</p>
+        </div>
+        <span class="credential-tag">Media</span>
+      </li>
+      <li class="credential-item">
+        <div class="credential-icon">△</div>
+        <div>
+          <p class="credential-title">National Debate Champion — CISCE Literary Events</p>
+          <p class="credential-desc">Winner at Zonal and Regional levels. Awarded Best Speaker in North India. National participant in Senior Debate Category. The foundation of a natural, commanding stage presence.</p>
+        </div>
+        <span class="credential-tag">Leadership</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="audience-section">
+  <div class="container">
+    <div class="section-label" style="color: var(--ink-mid);">Audience intelligence</div>
+    <h2 class="section-title">Who listens to her</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <p class="audience-card-title">By seniority</p>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Entry level</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <span class="audience-bar-pct">26%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Senior</span>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+          <span class="audience-bar-pct">22%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Training</span>
+          <div class="bar-track"><div class="bar-fill" style="width:31%"></div></div>
+          <span class="audience-bar-pct">8%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Founders</span>
+          <div class="bar-track"><div class="bar-fill" style="width:23%"></div></div>
+          <span class="audience-bar-pct">6%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">CXO</span>
+          <div class="bar-track"><div class="bar-fill" style="width:19%"></div></div>
+          <span class="audience-bar-pct">5%</span>
+        </div>
+      </div>
+      <div class="audience-card">
+        <p class="audience-card-title">By location</p>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Delhi NCR</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <span class="audience-bar-pct">14%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Amritsar</span>
+          <div class="bar-track"><div class="bar-fill" style="width:93%"></div></div>
+          <span class="audience-bar-pct">13%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Bengaluru</span>
+          <div class="bar-track"><div class="bar-fill" style="width:43%"></div></div>
+          <span class="audience-bar-pct">6%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Mumbai</span>
+          <div class="bar-track"><div class="bar-fill" style="width:29%"></div></div>
+          <span class="audience-bar-pct">4%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">SF Bay Area 🌐</span>
+          <div class="bar-track"><div class="bar-fill" style="width:21%"></div></div>
+          <span class="audience-bar-pct">3%</span>
+        </div>
+      </div>
+      <div class="audience-card">
+        <p class="audience-card-title">By industry</p>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Tech & Internet</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <span class="audience-bar-pct">15%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Software Dev</span>
+          <div class="bar-track"><div class="bar-fill" style="width:93%"></div></div>
+          <span class="audience-bar-pct">14%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">IT Consulting</span>
+          <div class="bar-track"><div class="bar-fill" style="width:73%"></div></div>
+          <span class="audience-bar-pct">11%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Higher Ed</span>
+          <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+          <span class="audience-bar-pct">6%</span>
+        </div>
+        <div class="audience-bar-row">
+          <span class="audience-bar-label">Education</span>
+          <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
+          <span class="audience-bar-pct">5%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLAB OPTIONS -->
+<section>
+  <div class="container">
+    <div class="section-label">Work together</div>
+    <h2 class="section-title">Collaboration formats</h2>
+    <div class="collab-grid">
+      <div class="collab-card">
+        <span class="collab-card-num">01</span>
+        <h3 class="collab-card-title">Speaking & Panel Participation</h3>
+        <p class="collab-card-desc">Parul brings the credibility of Harvard, national government stages, and 600+ student interactions to your event. Ideal for youth summits, EdTech conferences, university events, and policy forums. Available for keynotes, panels, and fireside chats.</p>
+      </div>
+      <div class="collab-card">
+        <span class="collab-card-num">02</span>
+        <h3 class="collab-card-title">Sponsored Content — YouTube & LinkedIn</h3>
+        <p class="collab-card-desc">Integrated sponsorships that reach a highly engaged audience of students, early-career professionals, and senior decision-makers. Ideal for EdTech, productivity tools, career platforms, and student-facing brands. Authentic integration only — no hard-sell scripts.</p>
+      </div>
+      <div class="collab-card">
+        <span class="collab-card-num">03</span>
+        <h3 class="collab-card-title">Campus Ambassador & Community Drive</h3>
+        <p class="collab-card-desc">With active reach across GSSoC, GNDU, and national youth networks, Parul can drive awareness, applications, and signups for programs, platforms, or initiatives targeting college students across India.</p>
+      </div>
+      <div class="collab-card">
+        <span class="collab-card-num">04</span>
+        <h3 class="collab-card-title">Co-created Content & Interviews</h3>
+        <p class="collab-card-desc">Joint videos, podcast appearances, LinkedIn Lives, or written features. Parul's audience trusts her judgment — a co-creation carries that trust. Particularly effective for organizations wanting authentic student-voice representation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-section">
+  <div class="container">
+    <div class="section-label">Social proof</div>
+    <h2 class="section-title" style="color:#fff;">What the work speaks</h2>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <p class="proof-quote">"Helped me understand GSSoC from scratch. The clarity in her explanations is rare — she genuinely cares about whether you get it."</p>
+        <p class="proof-source">YouTube viewer · GSSoC tutorial series</p>
+      </div>
+      <div class="proof-card">
+        <p class="proof-quote">"Awarded Best Speaker at HPAIRx 2025 — selected from delegates across the world for her clarity, confidence, and policy insight."</p>
+        <p class="proof-source">Harvard HPAIR · Tokyo, Japan · 2025</p>
+      </div>
+      <div class="proof-card">
+        <p class="proof-quote">"Selected from &lt;0.1% of applicants nationally. Represented the future of Indian tech leadership in dialogue with the Prime Minister."</p>
+        <p class="proof-source">VBYLD 2025 · Ministry of Youth Affairs, GOI</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label">Let's build something</div>
+    <h2 class="cta-title">Ready to work with<br><em style="font-family: var(--serif);">someone unforgettable?</em></h2>
+    <p class="cta-sub">Parul responds to every serious collab inquiry personally. Reach out — she'll make it worth your while.</p>
+    <div class="cta-links">
+      <a class="cta-btn cta-btn-primary" href="mailto:parulprashar018@gmail.com" target="_blank" rel="noopener">Email directly</a>
+      <a class="cta-btn cta-btn-secondary" href="https://linkedin.com/in/parul-prashar">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Parul Prashar</span> · Media Kit 2025–26 · parulprashar018@gmail.com
+</footer>
+
+</body>
+</html>
